@@ -5,14 +5,14 @@ interface ClaroLettersProps {
 const CLARO = "CLARO";
 
 export const ClaroLetters = ({ letterIndex }: ClaroLettersProps) => (
-  <div className="flex gap-1 text-input">
+  <span className="claro-letters" aria-hidden="true">
     {CLARO.split("").map((letter, index) => (
-      <p
-        key={index}
-        className={`text-[0.75rem] ${index === letterIndex ? "font-bold text-primary" : "text-slate-400"}`}
+      <span
+        key={letter}
+        className={index === letterIndex ? "claro-letter-active" : undefined}
       >
         {letter}
-      </p>
+      </span>
     ))}
-  </div>
+  </span>
 );

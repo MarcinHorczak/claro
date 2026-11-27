@@ -1,8 +1,9 @@
-"use client";
-
+import { ArrowRight } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { Card, CardContent, Heading } from "@components/ui";
-import { PolygonVariant } from "@utils/enums";
+import Image from "next/image";
+import Link from "next/link";
+import { Heading } from "@components/ui/typography";
+import { Paths } from "@utils/paths";
 import { ContentContainer } from "../ContentContainer";
 
 interface CoachingSectionProps {
@@ -10,8 +11,6 @@ interface CoachingSectionProps {
   subtitle: string;
   descriptionKey: string;
   image: string;
-  bgColor?: string;
-  polygonVariants?: PolygonVariant[];
   reverse?: boolean;
 }
 
@@ -20,47 +19,48 @@ export const CoachingSection = ({
   subtitle,
   descriptionKey,
   image,
-  bgColor = "bg-white",
-  polygonVariants = [],
   reverse = false,
 }: CoachingSectionProps) => {
   const t = useTranslations();
 
   return (
-    <ContentContainer bgColor={bgColor} polygonVariants={polygonVariants}>
-      <div className="space-y-8 py-12 lg:py-24">
-        <div className="px-4 md:text-center">
-          <Heading className="mb-2 md:mb-4">{title}</Heading>
-          <p className="text-base text-muted-foreground">{subtitle}</p>
+    <ContentContainer
+      bgColor={reverse ? "bg-[var(--surface-sage)]" : "bg-background"}
+    >
+      <section
+        className={`coaching-section site-width ${reverse ? "coaching-reverse" : ""}`}
+        id={reverse ? "relacje" : "indywidualny"}
+      >
+        <div className="coaching-image">
+          <Image
+            unoptimized
+            src={image}
+            alt={title}
+            fill
+            priority={!reverse}
+            sizes="(max-width: 767px) 100vw, 45vw"
+          />
         </div>
-        <div
-          className={`flex flex-col gap-8 lg:items-stretch lg:px-4 xl:px-0 ${reverse ? "lg:flex-row-reverse" : "lg:flex-row"}`}
-        >
-          <div className="lg:w-2/5">
-            <div
-              className="relative h-64 bg-cover bg-center bg-no-repeat shadow-xl md:h-96 lg:h-80 lg:rounded-2xl"
-              style={{ backgroundImage: `url(${image})` }}
-              role="img"
-              aria-label={title}
-            />
+        <div className="coaching-copy">
+          <Heading
+            as={reverse ? "h2" : "h1"}
+            variant={reverse ? "section" : "page"}
+            className="mb-3"
+          >
+            {title}
+          </Heading>
+          <p className="mb-6 text-muted-foreground">{subtitle}</p>
+          <div className="space-y-5">
+            {t.rich(descriptionKey, {
+              p: (chunks) => <p className="leading-relaxed">{chunks}</p>,
+            })}
           </div>
-          <div className="flex lg:w-3/5">
-            <Card className="flex w-full flex-col justify-center border-0 bg-inherit shadow-none lg:rounded-2xl lg:bg-white lg:shadow-xl">
-              <CardContent className="flex h-full flex-col justify-center p-8">
-                <div className="space-y-6">
-                  {t.rich(descriptionKey, {
-                    p: (chunks) => (
-                      <p className="text-base leading-relaxed md:text-justify md:indent-8">
-                        {chunks}
-                      </p>
-                    ),
-                  })}
-                </div>
-              </CardContent>
-            </Card>
-          </div>
+          <Link className="action-text mt-4" href={Paths.Contact}>
+            {t("home.contactWithUs")}
+            <ArrowRight size={18} />
+          </Link>
         </div>
-      </div>
+      </section>
     </ContentContainer>
   );
 };

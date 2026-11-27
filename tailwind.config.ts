@@ -10,7 +10,7 @@ const config: Config = {
   ],
   theme: {
     fontFamily: {
-      sans: ["Noto Serif", "serif"],
+      sans: ["Segoe UI", "Helvetica Neue", "Arial", "sans-serif"],
     },
     extend: {
       colors: {

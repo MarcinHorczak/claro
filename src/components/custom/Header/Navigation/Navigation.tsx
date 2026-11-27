@@ -1,13 +1,9 @@
 "use client";
 
-import { ChevronDown, MenuIcon } from "lucide-react";
+import { ArrowRight, Menu } from "lucide-react";
+import { useTranslations } from "next-intl";
 import Link from "next/link";
-import { Button } from "@components/ui/button";
-import {
-  Collapsible,
-  CollapsibleContent,
-  CollapsibleTrigger,
-} from "@components/ui/collapsible";
+import { usePathname } from "next/navigation";
 import {
   Sheet,
   SheetClose,
@@ -17,90 +13,82 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@components/ui/sheet";
-import { useBreakpoint } from "@utils";
-import { NavigationElement } from "./NavigationElement";
-import { useNavigationElements } from "./Navigation.utils";
+import { Paths } from "@utils/paths";
 
 export const Navigation = () => {
-  const navigationElements = useNavigationElements();
-  const isFullMenu = useBreakpoint("xl");
-
-  if (isFullMenu) {
-    return (
-      <div className="flex flex-wrap gap-3">
-        {navigationElements
-          .filter(({ disabled }) => !disabled)
-          .map((navigationElementProps, index) => (
-            <div key={index}>
-              <NavigationElement {...navigationElementProps} />
-            </div>
-          ))}
-      </div>
-    );
-  }
-
+  const t = useTranslations();
+  const pathname = usePathname();
+  const links = [
+    { href: Paths.Home, name: t("navigation.home") },
+    { href: Paths.About, name: t("navigation.about") },
+    { href: Paths.Coaching, name: t("navigation.offers.coaching") },
+    { href: Paths.Workshops, name: t("navigation.offers.workshops") },
+  ];
+  // Next rewrites keep the Polish public URLs; internal paths may also be rendered.
+  const active = (href: string) =>
+    pathname === href ||
+    (href === Paths.About && pathname === "/about") ||
+    (href === Paths.Workshops && pathname === "/workshops") ||
+    (href === Paths.Contact && pathname === "/contact");
   return (
-    <Sheet>
-      <SheetTrigger>
-        <MenuIcon size={40} strokeWidth={1.5} />
-      </SheetTrigger>
-      <SheetContent
-        side="top"
-        className="w-full bg-primary py-20 text-primary-foreground"
-      >
-        <SheetHeader>
-          <SheetTitle />
-          <SheetDescription />
-          {navigationElements
-            .filter(({ disabled }) => !disabled)
-            .map((element, index) => (
-              <div key={index} className="mb-4">
-                {element.options ? (
-                  <Collapsible>
-                    <CollapsibleTrigger asChild>
-                      <Button
-                        variant="ghost"
-                        className="relative flex w-full items-center justify-center py-8 text-lg font-bold transition-colors duration-200 hover:bg-white hover:text-primary"
-                      >
-                        <span className="flex-1">{element.name}</span>
-                        <ChevronDown className="absolute right-4 top-1/2 h-5 w-5 -translate-y-1/2 transition-transform duration-150 data-[state=open]:rotate-180" />
-                      </Button>
-                    </CollapsibleTrigger>
-                    <CollapsibleContent>
-                      <div className="space-y-2 px-4 pt-4">
-                        {element.options
-                          .filter(({ disabled }) => !disabled)
-                          .map((option, optionIndex) => (
-                            <SheetClose asChild key={optionIndex}>
-                              <Link href={option.href}>
-                                <Button
-                                  variant="ghost"
-                                  className="w-full justify-center py-5 text-center text-sm font-medium transition-all duration-200 hover:bg-white hover:text-primary"
-                                >
-                                  {option.name}
-                                </Button>
-                              </Link>
-                            </SheetClose>
-                          ))}
-                      </div>
-                    </CollapsibleContent>
-                  </Collapsible>
-                ) : (
-                  <SheetClose asChild>
-                    <Link href={element.href}>
-                      <Button
-                        variant="ghost"
-                        className="w-full py-8 text-lg font-bold transition-colors duration-200 hover:bg-white hover:text-primary"
-                      >
-                        {element.name}
-                      </Button>
-                    </Link>
-                  </SheetClose>
-                )}
-              </div>
-            ))}
-        </SheetHeader>
-      </SheetContent>
-    </Sheet>
+    <>
+      <nav aria-label="Nawigacja główna" className="desktop-navigation">
+        {links.map((link) => (
+          <Link
+            key={link.href}
+            href={link.href}
+            aria-current={active(link.href) ? "page" : undefined}
+          >
+            {link.name}
+          </Link>
+        ))}
+        <Link
+          className="nav-contact"
+          href={Paths.Contact}
+          aria-current={active(Paths.Contact) ? "page" : undefined}
+        >
+          {t("navigation.contact")}
+          <ArrowRight size={16} aria-hidden="true" />
+        </Link>
+      </nav>
+      <div className="mobile-navigation">
+        <Sheet>
+          <SheetTrigger className="menu-trigger" aria-label="Otwórz menu">
+            <Menu size={25} />
+          </SheetTrigger>
+          <SheetContent
+            side="right"
+            className="w-[min(88vw,380px)] overflow-y-auto bg-background px-6 pt-16"
+          >
+            <SheetHeader className="text-left">
+              <SheetTitle className="text-2xl text-primary">CLARO</SheetTitle>
+            </SheetHeader>
+            <nav aria-label="Nawigacja mobilna" className="mobile-links">
+              {links.map((link) => (
+                <SheetClose asChild key={link.href}>
+                  <Link
+                    href={link.href}
+                    aria-current={active(link.href) ? "page" : undefined}
+                  >
+                    {link.name}
+                    <ArrowRight size={18} />
+                  </Link>
+                </SheetClose>
+              ))}
+              <SheetClose asChild>
+                <Link
+                  className="action-primary"
+                  href={Paths.Contact}
+                  aria-current={active(Paths.Contact) ? "page" : undefined}
+                >
+                  {t("navigation.contact")}
+                  <ArrowRight size={18} aria-hidden="true" />
+                </Link>
+              </SheetClose>
+            </nav>
+          </SheetContent>
+        </Sheet>
+      </div>
+    </>
   );
 };

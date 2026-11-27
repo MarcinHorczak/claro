@@ -3,8 +3,8 @@ import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { NextIntlClientProvider } from "next-intl";
 import { getLocale, getMessages, getTranslations } from "next-intl/server";
-import { Toaster } from "sonner";
-import { Footer, Header, NoSSRWrapper } from "@components/custom";
+import { Footer } from "@components/custom/Footer";
+import { Header } from "@components/custom/Header";
 import "../globals.css";
 
 const UlaImage = { src: "/images/ula.webp" };
@@ -74,27 +74,30 @@ export const generateMetadata = async () => {
 };
 
 const RootLayout = async ({ children }: Readonly<{ children: ReactNode }>) => {
-  const locale = await getLocale();
-  const messages = await getMessages();
+  const [locale, messages, t] = await Promise.all([
+    getLocale(),
+    getMessages(),
+    getTranslations(),
+  ]);
 
   return (
-    <html lang={locale}>
+    <html lang={locale} data-scroll-behavior="smooth">
       <body>
-        <NoSSRWrapper>
-          <NextIntlClientProvider messages={messages}>
-            <Toaster
-              richColors
-              position="bottom-center"
-              duration={8000}
-              closeButton
-            />
-            <div className="flex min-h-screen flex-col">
-              <Header />
-              <div className="flex-1">{children}</div>
-              <Footer />
-            </div>
-          </NextIntlClientProvider>
-        </NoSSRWrapper>
+        <NextIntlClientProvider
+          messages={{
+            navigation: messages.navigation,
+            home: { contactWithUs: t("home.contactWithUs") },
+            footer: messages.footer,
+          }}
+        >
+          <div className="flex min-h-screen flex-col">
+            <Header />
+            <main id="page-content" tabIndex={-1} className="flex-1">
+              {children}
+            </main>
+            <Footer />
+          </div>
+        </NextIntlClientProvider>
         <SpeedInsights />
         <Analytics />
       </body>

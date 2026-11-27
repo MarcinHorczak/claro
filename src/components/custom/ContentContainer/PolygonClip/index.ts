@@ -1,1 +1,0 @@
-export { PolygonClip } from "./PolygonClip";

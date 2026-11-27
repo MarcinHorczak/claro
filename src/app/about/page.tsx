@@ -1,7 +1,11 @@
+import { ArrowRight } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { getTranslations } from "next-intl/server";
-import { ContentContainer, PageContainer } from "@components/custom";
-import { Heading } from "@components/ui";
+import Image from "next/image";
+import Link from "next/link";
+import { ContentContainer } from "@components/custom/ContentContainer";
+import { PageContainer } from "@components/custom/PageContainer";
+import { Paths } from "@utils/paths";
 
 const AboutImage = { src: "/images/ula.webp" };
 
@@ -17,55 +21,32 @@ export async function generateMetadata() {
 const About = () => {
   const t = useTranslations();
 
-  const imageStyle = { backgroundImage: `url(${AboutImage.src})` };
-  const imageClasses = "bg-cover bg-top bg-no-repeat shadow-2xl";
-
   return (
     <PageContainer>
       <ContentContainer>
-        <div className="flex w-full justify-center">
-          <div className="max-w-[1170px] px-6 md:px-10">
-            <div className="flex flex-col gap-8 md:hidden">
-              <div className="flex justify-center">
-                <div
-                  className={`h-80 w-80 rounded-full ${imageClasses}`}
-                  style={imageStyle}
-                  role="img"
-                  aria-label={t("about.name")}
-                />
-              </div>
-              <div className="space-y-6">
-                <Heading className="mb-6 text-center">
-                  {t("about.name")}
-                </Heading>
-                {t.rich("about.description", {
-                  p: (chunks) => (
-                    <p className="text-base leading-relaxed">{chunks}</p>
-                  ),
-                })}
-              </div>
-            </div>
-
-            <div className="hidden md:flex md:items-start md:gap-8">
-              <div className="flex flex-shrink-0 items-center justify-center px-8">
-                <div
-                  className={`h-[500px] w-[400px] rounded-3xl ${imageClasses}`}
-                  style={imageStyle}
-                  role="img"
-                  aria-label={t("about.name")}
-                />
-              </div>
-              <div className="flex flex-col">
-                <Heading>{t("about.name")}</Heading>
-                <div className="flex-1 space-y-6 py-8">
-                  {t.rich("about.description", {
-                    p: (chunks) => (
-                      <p className="indent-8 leading-relaxed">{chunks}</p>
-                    ),
-                  })}
-                </div>
-              </div>
-            </div>
+        <div className="site-width about-profile">
+          <header className="about-copy profile-introduction">
+            <h1 className="page-title">{t("about.name")}</h1>
+            <p>{t("about.introduction")}</p>
+          </header>
+          <div className="about-copy profile-qualifications">
+            <p>{t("about.qualifications")}</p>
+          </div>
+          <div className="about-photo profile-photo">
+            <Image
+              unoptimized
+              src={AboutImage.src}
+              alt={t("about.name")}
+              fill
+              priority
+              sizes="(max-width: 767px) 100vw, 400px"
+            />
+          </div>
+          <div className="about-copy profile-approach">
+            <p>{t("about.approach")}</p>
+            <Link className="action-text" href={Paths.Contact}>
+              {t("home.contactWithUs")} <ArrowRight size={18} />
+            </Link>
           </div>
         </div>
       </ContentContainer>

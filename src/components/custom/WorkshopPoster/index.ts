@@ -1,1 +1,0 @@
-export { WorkshopPoster } from "./WorkshopPoster";

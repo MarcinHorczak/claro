@@ -1,6 +1,9 @@
+import { useTranslations } from "next-intl";
 import { getTranslations } from "next-intl/server";
-import { EndpointName, MeetingCategory, getData } from "@utils";
-import { MeetingsClient } from "./clientPage";
+import Link from "next/link";
+import { ContentContainer } from "@components/custom/ContentContainer";
+import { PageContainer } from "@components/custom/PageContainer";
+import { Paths } from "@utils/paths";
 
 export async function generateMetadata() {
   const t = await getTranslations();
@@ -11,21 +14,23 @@ export async function generateMetadata() {
   };
 }
 
-const Meetings = async () => {
-  const meetingCategories = await getData<MeetingCategory>(
-    EndpointName.MeetingsCategories,
-    "populate[meetings][populate]=image",
-  );
-
-  const categoriesWithSortedMeetings = meetingCategories?.map((category) => ({
-    ...category,
-    meetings: category.meetings?.sort((a, b) => {
-      return new Date(a.startDate).getTime() - new Date(b.startDate).getTime();
-    }),
-  }));
-
+const Meetings = () => {
+  const t = useTranslations();
   return (
-    <MeetingsClient meetingCategories={categoriesWithSortedMeetings || []} />
+    <PageContainer>
+      <ContentContainer>
+        <div className="site-width">
+          <h1 className="page-title">{t("offers.meetings.title")}</h1>
+          <p className="mt-3 text-primary">{t("offers.meetings.subtitle")}</p>
+          <p className="mt-5 max-w-[60ch] leading-relaxed">
+            {t("offers.meetings.description")}
+          </p>
+          <Link href={Paths.Contact} className="action-primary mt-6">
+            {t("home.contactWithUs")}
+          </Link>
+        </div>
+      </ContentContainer>
+    </PageContainer>
   );
 };
 

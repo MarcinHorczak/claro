@@ -2,10 +2,12 @@ import * as React from "react";
 import { cn } from "@lib/utils";
 
 const headingStyles = {
-  h1: "text-3xl font-bold text-primary md:text-4xl",
-  h2: "text-2xl font-bold text-primary md:text-3xl",
-  h3: "text-xl font-semibold text-primary",
-  h4: "text-lg font-semibold text-primary",
+  page: "page-title",
+  section: "section-title",
+  h1: "text-3xl font-medium text-[var(--ink-deep)] md:text-4xl",
+  h2: "text-2xl font-medium text-[var(--ink-deep)] md:text-3xl",
+  h3: "text-xl font-medium text-[var(--ink-deep)]",
+  h4: "text-lg font-medium text-[var(--ink-deep)]",
 } as const;
 
 const textStyles = {

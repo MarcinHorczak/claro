@@ -11,24 +11,22 @@ export const InfoCard = ({ titleKey, descriptionKey }: InfoCardProps) => {
   const t = useTranslations();
 
   return (
-    <section className="w-full rounded-3xl bg-white p-6 shadow-xl md:p-12">
-      <h2 className="mb-6 text-lg font-bold text-primary md:text-2xl">
+    <section className="w-full rounded-xl bg-[var(--surface-warm)] p-6 md:p-10">
+      <h2 className="mb-5 text-2xl font-medium text-[var(--ink-deep)]">
         {t(titleKey)}
       </h2>
       {t.rich(descriptionKey, {
         div: (chunks) => <div className="space-y-4">{chunks}</div>,
         p: (chunks) => (
-          <p className="text-md indent-8 leading-relaxed md:text-justify">
-            {chunks}
-          </p>
+          <p className="max-w-[70ch] text-base leading-relaxed">{chunks}</p>
         ),
         ul: (chunks) => (
-          <ul className="text-md space-y-2 leading-relaxed text-gray-700">
+          <ul className="text-md space-y-2 leading-relaxed text-foreground">
             {chunks}
           </ul>
         ),
         li: (chunks) => (
-          <li className="text-md flex items-start leading-relaxed text-gray-700">
+          <li className="text-md flex items-start leading-relaxed text-foreground">
             <span className="mr-3.5 mt-[0.625rem] h-2 w-2 flex-shrink-0 rounded-full bg-primary"></span>
             {chunks}
           </li>
@@ -39,7 +37,7 @@ export const InfoCard = ({ titleKey, descriptionKey }: InfoCardProps) => {
             {chunks}
           </Link>
         ),
-        text: (chunks) => <p className="text-md">{chunks}</p>,
+        text: (chunks) => <p className="text-base leading-relaxed">{chunks}</p>,
         bold: (chunks) => (
           <span className="font-bold text-primary">{chunks}</span>
         ),

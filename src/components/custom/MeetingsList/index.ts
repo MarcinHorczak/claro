@@ -1,1 +1,0 @@
-export { MeetingsList } from "./MeetingsList";

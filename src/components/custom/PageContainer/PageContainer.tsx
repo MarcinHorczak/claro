@@ -1,5 +1,4 @@
 import { ReactNode } from "react";
-import { HeaderSpacer } from "./HeaderSpacer";
 
 interface PageContainerProps {
   children: ReactNode;
@@ -17,7 +16,7 @@ export const PageContainer = ({
 
   return (
     <div>
-      <HeaderSpacer />
+      <div className="h-20 md:h-24" />
       <div className={`${topPadding} ${bottomPadding}`}>{children}</div>
     </div>
   );
